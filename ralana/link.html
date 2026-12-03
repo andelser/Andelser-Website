@@ -11,33 +11,59 @@
   <style>
     .invite { width: min(100% - 40px, 36rem); margin: 2rem auto 4rem; }
     .invite h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); }
-    .invite button { background: var(--ink); color: white; font: inherit; font-weight: 600; border: 0; border-radius: .75rem; padding: .8rem 1.3rem; cursor: pointer; }
+    .invite button, .invite .button { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--ink); color: white; font: inherit; font-weight: 600; border: 1px solid var(--ink); border-radius: .75rem; padding: .85rem 1.3rem; margin: 0 0 .75rem; cursor: pointer; }
+    .invite .secondary { background: transparent; color: var(--ink); }
+    .invite [hidden] { display: none; }
     .invite input { display: block; width: 100%; font: inherit; padding: .6rem; }
     .invite hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
     .invite h2 { font-size: 1.4rem; }
+    .invite .note { color: var(--muted); font-size: .93rem; }
   </style>
 </head>
 <body>
   <header class="topbar wrap"><a class="wordmark" href="/">Ralana</a><nav class="nav"><a href="/support">Support</a></nav></header>
   <main class="invite">
     <h1>Join a room</h1>
-    <p id="instructions">On one phone, open Ralana and tap <strong>Start the group</strong>. On each joining phone, tap <strong>Scan to join</strong> in Ralana and scan the QR on any phone already in the group.</p>
-    <button type="button" id="copy" hidden>Copy room invite</button>
+    <p id="instructions">On one phone, open Ralana and tap <strong>Start the group</strong>. On each joining phone, scan the QR on any phone already in the group with the Camera app, or tap <strong>Scan to join</strong> in Ralana.</p>
+    <div id="actions" hidden>
+      <a class="button" id="get" href="#"></a>
+      <a class="button secondary" id="open" href="#">I already have Ralana</a>
+      <p class="note" id="after"></p>
+    </div>
+    <button type="button" class="secondary" id="copy" hidden>Copy room invite</button>
     <p role="status" id="status"></p>
     <label id="manual" hidden>Room invite<input id="invite" type="text" readonly></label>
     <hr>
     <h2>Installing the beta?</h2>
-    <p><strong>iPhone</strong><br>Open your Ralana tester invitation on your iPhone. Follow the link to TestFlight, then install Ralana.</p>
-    <p><strong>Android</strong><br>Open your tester opt-in link with the Google account that was invited. Join the test, then install Ralana from Google Play.</p>
-    <p>After installing, return to the invite on this phone, or open Ralana and tap <strong>Scan to join</strong> to scan the group QR.</p>
+    <p><strong>iPhone</strong><br>Ralana is in TestFlight. The button above opens the tester invitation, which asks you to install TestFlight first if you need it.</p>
+    <p><strong>Android</strong><br>Join the test with the Google account that was invited, then install Ralana from Google Play. <a id="android-beta" href="https://play.google.com/apps/testing/com.andelser.ralana">Join the Android test</a></p>
+    <p>After installing, scan the group's QR again with your camera, or open Ralana and tap <strong>Scan to join</strong>.</p>
   </main>
   <script>
+    // Store links. Switch IOS_INSTALL_URL to the App Store listing at launch.
+    const IOS_INSTALL_URL = 'https://testflight.apple.com/join/dMmc9DDq';
+    const ANDROID_PACKAGE = 'com.andelser.ralana';
+    // While Ralana is only in closed testing, Play shows "not available" to
+    // anyone who has not joined the test, so do not send people there
+    // automatically. Set to true once the app is in production on Play.
+    const ANDROID_AUTO_STORE = false;
+
     const copy = document.querySelector('#copy');
     const status = document.querySelector('#status');
     const instructions = document.querySelector('#instructions');
+    const actions = document.querySelector('#actions');
+    const get = document.querySelector('#get');
+    const open = document.querySelector('#open');
+    const after = document.querySelector('#after');
     const manual = document.querySelector('#manual');
     const field = document.querySelector('#invite');
     const scanInstructions = instructions.innerHTML;
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+    // The invite stays in the fragment, which browsers never send to this
+    // server. Only the app, the clipboard and (on Android) Google Play see it.
     function roomInvite() {
       const fragment = location.hash.slice(1);
       if (location.search || fragment.length > 2048 || !fragment.startsWith('/j/')) return null;
@@ -48,35 +74,87 @@
           params.getAll('k').length !== 1 || !id.test(params.get('k')) ||
           [...params.keys()].some(key => key !== 'k' && key !== 'r') ||
           params.getAll('r').length > 1 ||
-          (params.has('r') && params.get('r') !== 'wss://ralana-relay.fly.dev')) return null;
+          (params.has('r') && !/^wss:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(params.get('r')))) return null;
       return location.href;
     }
+    // Opens an installed app: ralana://join?i=<invite>.
+    const appLink = invite => 'ralana://join?i=' + encodeURIComponent(invite);
+    // Play hands `referrer` to the app on its first launch after install.
+    const playLink = invite => 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE +
+        '&referrer=' + encodeURIComponent(invite);
+    // Chrome opens the app when installed, otherwise Google Play.
+    const androidLink = invite => 'intent://join?i=' + encodeURIComponent(invite) +
+        '#Intent;scheme=ralana;package=' + ANDROID_PACKAGE +
+        ';S.browser_fallback_url=' + encodeURIComponent(playLink(invite)) + ';end';
+
+    async function copyInvite(invite) {
+      try {
+        await navigator.clipboard.writeText(invite);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    function showManual(invite) {
+      manual.hidden = false;
+      field.value = invite;
+      field.focus();
+      field.select();
+      status.textContent = 'Select and copy the room invite below.';
+    }
+
     function render() {
       const invite = roomInvite();
       manual.hidden = true;
       field.value = '';
       status.textContent = '';
-      copy.hidden = !invite;
-      if (invite) {
-        instructions.innerHTML = 'Tap <strong>Copy room invite</strong> below. Then open Ralana on this phone and tap <strong>Paste invite</strong> on the home screen.';
-      } else {
+      actions.hidden = true;
+      copy.hidden = true;
+      if (!invite) {
         instructions.innerHTML = scanInstructions;
         if (location.hash || location.search) status.textContent = 'This invite could not be read. Ask the host to show their current QR.';
+        return;
+      }
+      if (isAndroid) {
+        instructions.innerHTML = 'Get Ralana from Google Play. When it opens for the first time, it takes you straight into this room.';
+        actions.hidden = false;
+        get.textContent = 'Get Ralana on Google Play';
+        get.href = androidLink(invite);
+        open.href = appLink(invite);
+        after.textContent = 'Ralana opens straight into this room if it is installed. If it opens without the room, scan the group\'s QR again with your camera.';
+        // Go straight on, once per visit, so Back from the store does not loop.
+        let tried = false;
+        try { tried = sessionStorage.getItem('ralana.store') === location.hash; } catch {}
+        if (ANDROID_AUTO_STORE && !tried) {
+          try { sessionStorage.setItem('ralana.store', location.hash); } catch {}
+          location.replace(androidLink(invite));
+        }
+      } else if (isIOS) {
+        instructions.innerHTML = 'Get Ralana, then open it. It offers to join this room the first time it opens.';
+        actions.hidden = false;
+        get.textContent = 'Get Ralana';
+        get.href = IOS_INSTALL_URL;
+        open.href = appLink(invite);
+        after.innerHTML = 'Tapping <strong>Get Ralana</strong> copies this room\'s invite. In Ralana, tap <strong>Join the room you scanned</strong> and allow paste. You can also scan the group\'s QR again with your Camera.';
+      } else {
+        instructions.innerHTML = 'Scan the group\'s QR with your phone\'s camera to join. Or copy the room invite below, then open Ralana on your phone and tap <strong>Paste invite</strong>.';
+        copy.hidden = false;
       }
     }
+
+    get.addEventListener('click', async event => {
+      const invite = roomInvite();
+      if (!invite || !isIOS) return;
+      // Copy first: iOS only allows it during the tap, then go to the store.
+      event.preventDefault();
+      await copyInvite(invite);
+      location.href = IOS_INSTALL_URL;
+    });
     copy.addEventListener('click', async () => {
       const invite = roomInvite();
       if (!invite) return;
-      try {
-        await navigator.clipboard.writeText(invite);
-        status.textContent = 'Room invite copied.';
-      } catch {
-        manual.hidden = false;
-        field.value = invite;
-        field.focus();
-        field.select();
-        status.textContent = 'Select and copy the room invite below.';
-      }
+      if (await copyInvite(invite)) status.textContent = 'Room invite copied.';
+      else showManual(invite);
     });
     window.addEventListener('hashchange', render);
     render();

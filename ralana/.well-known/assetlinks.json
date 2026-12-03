@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.andelser.ralana",
+      "sha256_cert_fingerprints": [
+        "75:A8:C4:93:A7:A5:E7:21:43:D6:23:CD:E6:38:3C:A5:7F:CD:3B:90:A2:83:AA:2B:D2:BA:ED:DD:47:D7:7B:FE",
+        "24:0A:DF:31:31:50:C7:E3:61:3D:64:C1:C6:06:64:0F:FE:A5:A6:43:E7:D6:E7:AC:A3:CE:DA:CA:CE:ED:94:60"
+      ]
+    }
+  }
+]

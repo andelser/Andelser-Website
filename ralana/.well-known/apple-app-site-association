@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["L5GN3DFAN8.com.andelser.ralana"],
+        "components": [
+          { "/": "/link", "comment": "Room invites. The room is in the fragment." }
+        ]
+      }
+    ]
+  }
+}

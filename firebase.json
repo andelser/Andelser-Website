@@ -24,8 +24,9 @@
       "target": "ralana",
       "public": "ralana",
       "ignore": [
-        "**/.*",
-        "**/node_modules/**"
+        "**/node_modules/**",
+        "**/.DS_Store",
+        "**/.git/**"
       ],
       "cleanUrls": true,
       "trailingSlash": false,
@@ -40,6 +41,24 @@
             {
               "key": "Referrer-Policy",
               "value": "strict-origin-when-cross-origin"
+            }
+          ]
+        },
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
             }
           ]
         }
