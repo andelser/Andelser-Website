@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fafaf8">
-  <meta name="description" content="Connect two or more phones for shared interactive experiences.">
+  <meta name="theme-color" content="#101c2a">
+  <meta name="description" content="Push two or more phones together and they become one screen. Games, a story and a video wall for whoever's at the table.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ralana — Experiences that only exist together">
-  <meta property="og:description" content="Connect two or more phones for shared interactive experiences.">
+  <meta property="og:description" content="Push two or more phones together and they become one screen.">
   <meta property="og:url" content="https://ralana.andelser.com/">
   <link rel="canonical" href="https://ralana.andelser.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -16,38 +16,60 @@
   <link rel="stylesheet" href="/styles.css">
   <title>Ralana — Experiences that only exist together</title>
 </head>
-<body>
+<body class="home">
 <header class="topbar wrap">
-  <a class="wordmark" href="/" aria-label="Ralana home">Ralana</a>
+  <a class="wordmark" href="/" aria-label="Ralana home"><img src="/favicon.svg" alt="" width="28" height="28">Ralana</a>
   <nav class="nav" aria-label="Primary">
     <a href="/#how-it-works">How it works</a>
+    <a href="/#whats-inside">What's inside</a>
     <a href="/support">Support</a>
   </nav>
 </header>
 <main>
   <section class="hero wrap">
-    <div>
-      <span class="kicker">Shared interactive experiences</span>
-      <h1>Experiences that only exist together.</h1>
-      <p class="lead">Ralana connects two or more phones into a shared space for games, stories, and experiences that unfold in real time. Bring your own screen. Make something together.</p>
-      <span class="pill">For iPhone and Android · Two or more phones required</span>
-      <div><a class="hero-link" href="/support">Questions or feedback? Get in touch →</a></div>
+    <div class="hero-copy">
+      <h1>Put your phones <span class="scribble">together.</span></h1>
+      <p class="lead">Ralana turns the phones on the table into one shared screen. Games, a story, a video stretched across everyone's phone. It only works when you're in the same room.</p>
+      <p class="hero-note">For iPhone and Android. Bring at least two phones.</p>
     </div>
-    <div class="phones" role="img" aria-label="Three phone screens brought together">
-      <div class="device d1"></div><div class="device d2"></div><div class="device d3"></div>
+    <button class="table" type="button" aria-label="Four phones that slide together into one picture. Tap to scatter them again." aria-pressed="false">
+      <span class="phone p1"><span class="screen"></span></span>
+      <span class="phone p2"><span class="screen"></span></span>
+      <span class="phone p3"><span class="screen"></span></span>
+      <span class="phone p4"><span class="screen"></span></span>
+      <span class="table-hint">tap the table</span>
+    </button>
+  </section>
+
+  <section class="how" id="how-it-works">
+    <div class="wrap">
+      <h2>Four moves, no manual.</h2>
+      <ul class="moves">
+        <li class="move m-out"><span class="glyph" aria-hidden="true"></span><strong>Phones out.</strong><span>Everyone opens Ralana. No accounts, no sign-up.</span></li>
+        <li class="move m-scan"><span class="glyph" aria-hidden="true"></span><strong>Scan in.</strong><span>One phone starts a room. The rest scan its code.</span></li>
+        <li class="move m-pinch"><span class="glyph" aria-hidden="true"></span><strong>Pinch across.</strong><span>Swipe across the gap so Ralana knows where each phone sits.</span></li>
+        <li class="move m-play"><span class="glyph" aria-hidden="true"></span><strong>Play.</strong><span>Pick something. Add a phone and more opens up.</span></li>
+      </ul>
     </div>
   </section>
-  <section class="section" id="how-it-works">
-    <div class="wrap">
-      <span class="kicker">How it works</span>
-      <h2>Better when we're together.</h2>
-      <p>Every phone contributes to an experience that is only possible when people connect.</p>
-      <div class="steps">
-        <div class="step"><span class="step-number">01</span><h3>Gather your phones</h3><p>Bring two or more iPhone or Android devices.</p></div>
-        <div class="step"><span class="step-number">02</span><h3>Connect a room</h3><p>Use Ralana's QR code to connect everyone's screens.</p></div>
-        <div class="step"><span class="step-number">03</span><h3>Share an experience</h3><p>Play and interact across devices, together in real time.</p></div>
-      </div>
+
+  <section class="inside wrap" id="whats-inside">
+    <h2>What's inside</h2>
+    <p class="inside-lead">More phones, more to play. Here's what's in the box today.</p>
+    <div class="shelf">
+      <article class="card c-revolve"><h3>Revolve</h3><p>The whole group plays at once. Tap each moving circle as it meets its outline.</p></article>
+      <article class="card c-lastline"><h3>Last Line</h3><p>Line your phones up and hold back the shadows together.</p></article>
+      <article class="card c-firering"><h3>Fire Ring</h3><p>Slingshot shots across a circle of phones. Most knockouts wins.</p></article>
+      <article class="card c-duel"><h3>Creature Duel</h3><p>An AR tabletop duel. Choose your powers in secret, then team up on a giant boss.</p></article>
+      <article class="card c-ra"><h3>Ra: A Light in the Dark</h3><p>An animated story that plays out across your screens.</p></article>
+      <article class="card c-wall"><h3>Media Wall</h3><p>One photo or video across every screen. It travels phone to phone, never through our servers.</p></article>
+      <article class="card c-small"><h3>And the small stuff</h3><p>Pong, Simon Says, and a shared deck of cards with Go Fish, Crazy Eights, Gin Rummy and more.</p></article>
     </div>
+  </section>
+
+  <section class="closer wrap">
+    <p>Made for kitchen tables, couches, long bars and park blankets.<br><span>Wherever two or more phones end up next to each other.</span></p>
+    <a class="cta" href="/support">Questions or feedback? Say hi →</a>
   </section>
 </main>
 <footer class="footer">
@@ -61,5 +83,13 @@
     </nav>
   </div>
 </footer>
+<script>
+  // Phones start scattered, then slide together into one picture.
+  const table = document.querySelector('.table');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const join = (on) => { table.classList.toggle('joined', on); table.setAttribute('aria-pressed', String(on)); };
+  if (calm) join(true); else setTimeout(() => join(true), 900);
+  table.addEventListener('click', () => join(!table.classList.contains('joined')));
+</script>
 </body>
 </html>
