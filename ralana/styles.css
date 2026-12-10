@@ -121,6 +121,16 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 }
 @media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
 
+/* The promo video, framed like one wide phone */
+.watch { padding: 0 0 4.5rem; text-align: center; }
+.watch h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 1.6rem; }
+.film { position: relative; max-width: 58rem; margin: 0 auto; border-radius: 26px; background: #07090d; padding: 9px; box-shadow: 0 0 0 3px #59616d, 0 22px 44px rgba(0, 0, 0, .45); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: var(--bg); }
+.film-play { position: absolute; left: 50%; top: 57.5%; translate: -50% -50%; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--coral); color: #1d0f0b; cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); transition: transform .2s ease; }
+.film-play[hidden] { display: none; }
+.film-play:hover { transform: scale(1.06); }
+.film-play:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
 /* How it works: four moves on a strip of felt */
 .how { background: var(--surface); padding: 4rem 0 4.5rem; border-block: 1px solid var(--line); }
 .how h2, .inside h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
@@ -204,5 +214,9 @@ body .invite .secondary { background: transparent; color: var(--ink); border-col
   .moves, .shelf { grid-template-columns: 1fr; }
   .moves { gap: 1.9rem; }
   .nav { gap: .9rem; }
+  .film { padding: 5px; border-radius: 18px; }
+  .film video { border-radius: 14px; }
+  .film-play { width: 46px; height: 46px; }
+  .film-play svg { width: 24px; height: 24px; }
   .nav a[href="/#whats-inside"] { display: none; }
 }

@@ -41,6 +41,14 @@
     </button>
   </section>
 
+  <section class="watch wrap" id="watch">
+    <h2>See what happens when you add a phone.</h2>
+    <div class="film">
+      <video src="/video/ralana-promo.mp4" poster="/video/ralana-promo-poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Ralana promo video, 32 seconds: games, a story and a video wall playing across two, three, then eight or more phones."></video>
+      <button class="film-play" type="button" aria-label="Play the Ralana video, 32 seconds" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
   <section class="how" id="how-it-works">
     <div class="wrap">
       <h2>Four moves, no manual.</h2>
@@ -98,6 +106,14 @@
   const join = (on) => { table.classList.toggle('joined', on); table.setAttribute('aria-pressed', String(on)); };
   if (calm) join(true); else setTimeout(() => join(true), 900);
   table.addEventListener('click', () => join(!table.classList.contains('joined')));
+
+  // Big play button over the video; the normal controls take over once it starts.
+  const film = document.querySelector('.film video');
+  const play = document.querySelector('.film-play');
+  film.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', () => { film.play(); film.focus(); });
+  film.addEventListener('play', () => { film.controls = true; play.hidden = true; });
 </script>
 </body>
 </html>
