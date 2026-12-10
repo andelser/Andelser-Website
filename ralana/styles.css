@@ -56,6 +56,7 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
   --u: clamp(5.2px, 1.05vw, 8.4px);
   position: relative; justify-self: center; width: calc(var(--u) * 46); height: calc(var(--u) * 68);
   border: 0; padding: 0; background: none; cursor: pointer; color: inherit; font: inherit;
+  -webkit-tap-highlight-color: transparent; /* the phones moving is the tap feedback */
 }
 .table:focus-visible { outline: 2px dashed var(--gold); outline-offset: 8px; border-radius: 12px; }
 .phone { /* 9 : 19.5 glass, thin even bezel, metal rim */
@@ -126,7 +127,7 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 .watch h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin-bottom: 1.6rem; }
 .film { position: relative; max-width: 58rem; margin: 0 auto; border-radius: 26px; background: #07090d; padding: 9px; box-shadow: 0 0 0 3px #59616d, 0 22px 44px rgba(0, 0, 0, .45); }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: var(--bg); }
-.film-play { position: absolute; left: 50%; top: 57.5%; translate: -50% -50%; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--coral); color: #1d0f0b; cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); transition: transform .2s ease; }
+.film-play { position: absolute; left: 50%; top: 57.5%; translate: -50% -50%; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--coral); color: #1d0f0b; cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, .45); transition: transform .2s ease; -webkit-tap-highlight-color: transparent; }
 .film-play[hidden] { display: none; }
 .film-play:hover { transform: scale(1.06); }
 .film-play:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
