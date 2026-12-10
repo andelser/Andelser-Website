@@ -53,46 +53,59 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 
 /* The table: four phones that slide into one picture */
 .table {
-  --u: clamp(5.4px, 1.05vw, 8.4px);
-  position: relative; justify-self: center; width: calc(var(--u) * 46); height: calc(var(--u) * 60);
+  --u: clamp(5.2px, 1.05vw, 8.4px);
+  position: relative; justify-self: center; width: calc(var(--u) * 46); height: calc(var(--u) * 68);
   border: 0; padding: 0; background: none; cursor: pointer; color: inherit; font: inherit;
 }
 .table:focus-visible { outline: 2px dashed var(--gold); outline-offset: 8px; border-radius: 12px; }
-.phone {
-  position: absolute; width: calc(var(--u) * 18.4); height: calc(var(--u) * 26.4);
-  border-radius: calc(var(--u) * 2.8); background: #07090d; padding: calc(var(--u) * .7);
-  box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 3) rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .08);
+.phone { /* 9 : 19.5 glass, thin even bezel, metal rim */
+  position: absolute; width: calc(var(--u) * 14.8); height: calc(var(--u) * 31);
+  border-radius: calc(var(--u) * 2.5); background: #07090d; padding: calc(var(--u) * .55);
+  box-shadow: 0 0 0 calc(var(--u) * .2) #59616d, 0 calc(var(--u) * 1.6) calc(var(--u) * 3) rgba(0, 0, 0, .45);
   transition: transform 1.15s cubic-bezier(.2, .9, .25, 1.1);
 }
+.phone::before { /* side button */
+  content: ""; position: absolute; right: calc(var(--u) * -.42); top: 27%; width: calc(var(--u) * .3); height: 11%;
+  border-radius: 1px; background: #59616d;
+}
+.phone::after { /* camera: dynamic island or hole punch */
+  content: ""; position: absolute; left: 50%; top: calc(var(--u) * 1.35); translate: -50% 0; background: #000;
+}
+.island::after { width: calc(var(--u) * 4.2); height: calc(var(--u) * 1.25); border-radius: 99px; }
+.punch::after { width: calc(var(--u) * 1.15); height: calc(var(--u) * 1.15); border-radius: 50%; }
 .screen {
-  display: block; width: 100%; height: 100%; border-radius: calc(var(--u) * 2.1);
-  /* One scene, cut into four windows. Scene is 37u x 53u. */
+  display: block; position: relative; width: 100%; height: 100%; border-radius: calc(var(--u) * 2);
+  --scene: calc(var(--u) * 29.5) calc(var(--u) * 61.7);
+  /* One scene, cut into four windows. Scene is 29.5u x 61.7u. The eclipse is
+     the logo file itself, which sits on the same #333399. */
   background:
-    radial-gradient(circle at 50% 40%, #000 0 calc(var(--u) * 9.6), transparent calc(var(--u) * 9.6 + 1px)),
-    radial-gradient(circle at 46.5% 38%, var(--gold) 0 calc(var(--u) * 10), transparent calc(var(--u) * 10 + 1px)),
-    radial-gradient(circle at 47% 39%, rgba(255, 230, 153, .45), transparent calc(var(--u) * 17)),
-    radial-gradient(circle at 18% 12%, #fff 0 1.2px, transparent 2px),
-    radial-gradient(circle at 80% 9%, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 88% 30%, #fff 0 1.3px, transparent 2px),
-    radial-gradient(circle at 9% 33%, #fff 0 1px, transparent 2px),
-    radial-gradient(circle at 63% 17%, #fff 0 .9px, transparent 2px),
+    radial-gradient(circle at 14% 11%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 84% 13%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 91% 25%, #fff 0 1.3px, transparent 2px),
+    radial-gradient(circle at 7% 22%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 16%, #fff 0 .9px, transparent 2px),
     radial-gradient(circle at 20% 86%, var(--coral) 0 calc(var(--u) * .7), rgba(255, 122, 92, .35) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
-    radial-gradient(circle at 42% 89%, var(--gold) 0 calc(var(--u) * .7), rgba(255, 230, 153, .3) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
-    radial-gradient(circle at 64% 87%, var(--coral) 0 calc(var(--u) * .7), rgba(255, 122, 92, .35) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
-    radial-gradient(circle at 84% 90%, var(--gold) 0 calc(var(--u) * .7), rgba(255, 230, 153, .3) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
-    linear-gradient(180deg, #2a2a7a 0%, var(--purple) 45%, #1d2350 78%, #0d1420 100%);
-  background-size: calc(var(--u) * 37) calc(var(--u) * 53);
+    radial-gradient(circle at 40% 79%, var(--gold) 0 calc(var(--u) * .7), rgba(255, 230, 153, .3) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
+    radial-gradient(circle at 64% 88%, var(--coral) 0 calc(var(--u) * .7), rgba(255, 122, 92, .35) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
+    radial-gradient(circle at 84% 81%, var(--gold) 0 calc(var(--u) * .7), rgba(255, 230, 153, .3) calc(var(--u) * .8), transparent calc(var(--u) * 3)),
+    url("/ralana-logo.png"),
+    linear-gradient(180deg, var(--purple) 0 62%, #1d2350 84%, #0d1420 100%);
+  background-size: var(--scene), var(--scene), var(--scene), var(--scene), var(--scene), var(--scene), var(--scene), var(--scene), var(--scene), calc(var(--u) * 34) auto, var(--scene);
   background-repeat: no-repeat;
 }
-/* Joined positions: a 2 x 2 grid, 1u bezel gap. Screen inset is .7u. */
-.p1 { left: calc(var(--u) * 4.1); top: calc(var(--u) * 3); }
-.p2 { left: calc(var(--u) * 23.5); top: calc(var(--u) * 3); }
-.p3 { left: calc(var(--u) * 4.1); top: calc(var(--u) * 30.4); }
-.p4 { left: calc(var(--u) * 23.5); top: calc(var(--u) * 30.4); }
-.p1 .screen { background-position: 0 0; }
-.p2 .screen { background-position: calc(var(--u) * -19.4) 0; }
-.p3 .screen { background-position: 0 calc(var(--u) * -27.4); }
-.p4 .screen { background-position: calc(var(--u) * -19.4) calc(var(--u) * -27.4); }
+.screen::after { /* home bar */
+  content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * .7); translate: -50% 0;
+  width: 34%; height: calc(var(--u) * .35); border-radius: 99px; background: rgba(255, 255, 255, .7);
+}
+/* Joined positions: a 2 x 2 grid, 1u between phones. Glass inset is .55u. */
+.p1 { left: calc(var(--u) * 7.7); top: calc(var(--u) * 2); }
+.p1 .screen { background-position: calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * 0) calc(var(--u) * 0), calc(var(--u) * -2.1) calc(var(--u) * 5.6), calc(var(--u) * 0) calc(var(--u) * 0); }
+.p2 { left: calc(var(--u) * 23.5); top: calc(var(--u) * 2); }
+.p2 .screen { background-position: calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -15.8) calc(var(--u) * 0), calc(var(--u) * -17.9) calc(var(--u) * 5.6), calc(var(--u) * -15.8) calc(var(--u) * 0); }
+.p3 { left: calc(var(--u) * 7.7); top: calc(var(--u) * 34); }
+.p3 .screen { background-position: calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * 0) calc(var(--u) * -32), calc(var(--u) * -2.1) calc(var(--u) * -26.4), calc(var(--u) * 0) calc(var(--u) * -32); }
+.p4 { left: calc(var(--u) * 23.5); top: calc(var(--u) * 34); }
+.p4 .screen { background-position: calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -15.8) calc(var(--u) * -32), calc(var(--u) * -17.9) calc(var(--u) * -26.4), calc(var(--u) * -15.8) calc(var(--u) * -32); }
 /* Scattered: the way phones actually land on a table */
 .p1 { transform: translate(calc(var(--u) * -3), calc(var(--u) * -1)) rotate(-11deg); }
 .p2 { transform: translate(calc(var(--u) * 4), calc(var(--u) * -2.5)) rotate(8deg); }
@@ -121,11 +134,7 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 .move:hover { transform: rotate(0) translateY(-4px); }
 .move strong { display: block; font-family: var(--round); font-size: 1.6rem; line-height: 1.1; color: #17141c; margin: .7rem 0 .35rem; }
 .move span:last-child { font-size: .95rem; }
-.glyph { display: block; height: 58px; background: center left / contain no-repeat; }
-.m-out .glyph { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 58'%3E%3Crect x='4' y='4' width='30' height='50' rx='6' fill='%23101c2a'/%3E%3Crect x='44' y='10' width='30' height='44' rx='6' fill='%23101c2a' transform='rotate(12 59 32)'/%3E%3Ccircle cx='19' cy='26' r='6' fill='%23ffe699'/%3E%3C/svg%3E"); }
-.m-scan .glyph { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 58'%3E%3Crect x='4' y='4' width='30' height='50' rx='6' fill='%23101c2a'/%3E%3Cg fill='%23ffe699'%3E%3Crect x='10' y='16' width='7' height='7'/%3E%3Crect x='21' y='16' width='7' height='7'/%3E%3Crect x='10' y='27' width='7' height='7'/%3E%3Crect x='22' y='29' width='4' height='4'/%3E%3C/g%3E%3Cpath d='M42 29 h22' stroke='%23ff7a5c' stroke-width='4' stroke-linecap='round' stroke-dasharray='1 8'/%3E%3Crect x='70' y='4' width='30' height='50' rx='6' fill='%23101c2a'/%3E%3C/svg%3E"); }
-.m-pinch .glyph { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 58'%3E%3Crect x='4' y='4' width='30' height='50' rx='6' fill='%23101c2a'/%3E%3Crect x='37' y='4' width='30' height='50' rx='6' fill='%23101c2a'/%3E%3Cpath d='M14 30 C 26 18, 44 18, 57 30' fill='none' stroke='%23ff7a5c' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='57' cy='30' r='4' fill='%23ff7a5c'/%3E%3C/svg%3E"); }
-.m-play .glyph { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 58'%3E%3Cclippath id='a'%3E%3Crect x='4' y='4' width='30' height='50' rx='6'/%3E%3Crect x='37' y='4' width='30' height='50' rx='6'/%3E%3C/clippath%3E%3Cg clip-path='url(%23a)'%3E%3Crect width='80' height='58' fill='%23333399'/%3E%3Ccircle cx='34' cy='28' r='17' fill='%23ffe699'/%3E%3Ccircle cx='36' cy='30' r='16' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"); }
+.glyph { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; overflow: hidden; }
 
 /* What's inside: a shelf of games */
 .inside { padding: 4.5rem 0 3rem; }
@@ -142,9 +151,17 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 .c-lastline { grid-column: span 3; }
 .c-revolve::before { background: repeating-radial-gradient(circle at 105% 110%, transparent 0 18px, rgba(255, 122, 92, .22) 19px 21px); }
 .c-lastline::before { background: radial-gradient(circle at 70% 120%, rgba(255, 230, 153, .28), transparent 55%), linear-gradient(transparent 80%, rgba(0, 0, 0, .35)); }
-.c-firering::before { background: radial-gradient(circle at 100% 100%, transparent 38px, rgba(255, 122, 92, .5) 39px 44px, transparent 45px); }
-.c-duel::before { background: conic-gradient(from 45deg at 92% 88%, rgba(140, 190, 255, .25) 0 25%, transparent 0 50%, rgba(140, 190, 255, .25) 0 75%, transparent 0); }
-.c-ra::before { background: radial-gradient(circle at 88% 80%, #000 0 26px, transparent 27px), radial-gradient(circle at 86% 78%, var(--gold) 0 28px, transparent 29px); }
+.c-firering::before { background: radial-gradient(circle at 100% 100%, transparent 80px, rgba(255, 122, 92, .5) 81px 87px, transparent 88px), radial-gradient(circle at calc(100% - 38px) calc(100% - 34px), var(--gold) 0 7px, transparent 8px); }
+/* Creature Duel: two of the game's own creatures on a sunny tabletop */
+.c-duel { background: linear-gradient(0deg, #e8bd7c, #d9a763 8rem, #f3d9b4 8.1rem); border-color: transparent; padding-bottom: 8.6rem; }
+.c-duel h3 { color: #24382f; }
+.c-duel p { color: #43382a; }
+.c-duel::before, .c-duel::after { content: ""; position: absolute; inset: auto auto .2rem .2rem; width: 8.6rem; height: 8.6rem; background: url("/ember-fox.webp") center / contain no-repeat; }
+.c-duel::after { left: auto; right: .2rem; background-image: url("/moss-tortoise.webp"); transform: scaleX(-1); }
+/* Ra: the real logo, on its own purple */
+.c-ra { background: var(--purple); padding-bottom: 8.8rem; }
+.c-ra p { color: #dfe2f5; }
+.c-ra::before { background: url("/ralana-logo.png") right -2.2rem bottom -3.2rem / 14rem auto no-repeat; opacity: 1; }
 .c-wall { grid-column: span 3; }
 .c-small { grid-column: span 3; }
 .c-wall::before { background: linear-gradient(90deg, transparent 49.6%, var(--bg) 49.6% 50.4%, transparent 50.4%) right / 40% 100% no-repeat, linear-gradient(120deg, transparent 60%, rgba(51, 51, 153, .55)); }
@@ -182,11 +199,13 @@ body .invite .secondary { background: transparent; color: var(--ink); border-col
   .table { --u: clamp(5px, 1.55vw, 7.6px); margin-top: 1rem; }
   .moves { grid-template-columns: repeat(2, 1fr); }
   .shelf { grid-template-columns: 1fr 1fr; }
-  .card, .c-revolve, .c-lastline, .c-wall, .c-small { grid-column: span 1; }
+  .card, .c-revolve, .c-lastline, .c-wall { grid-column: span 1; }
+  .c-small { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
   .table { --u: 1.5vw; --u: clamp(5px, 1.9vw, 7px); }
   .moves, .shelf { grid-template-columns: 1fr; }
+  .moves { gap: 1.9rem; }
   .nav { gap: .9rem; }
   .nav a[href="/#whats-inside"] { display: none; }
 }
