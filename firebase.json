@@ -8,6 +8,7 @@
         "ralana/**",
         "ralana_website_patch/**",
         "RALANA_SETUP.md",
+        "_preview/**",
         "**/.*",
         "**/node_modules/**"
       ],
