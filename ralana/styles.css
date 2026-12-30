@@ -176,6 +176,25 @@ h1, h2, h3 { font-family: var(--round); color: var(--ink); line-height: 1.05; le
 .c-wall::before { background: linear-gradient(90deg, transparent 49.6%, var(--bg) 49.6% 50.4%, transparent 50.4%) right / 40% 100% no-repeat, linear-gradient(120deg, transparent 60%, rgba(51, 51, 153, .55)); }
 .c-small::before { background: radial-gradient(circle at 95% 85%, rgba(255, 230, 153, .18), transparent 40%); }
 
+/* Monthly exclusives and what's in the making: real pictures from the games */
+.monthly, .making { padding: 2.5rem 0 2rem; }
+.monthly h2, .making h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.monthly img, .making img { display: block; height: auto; }
+.exclusives { display: grid; grid-template-columns: 9fr 15fr; gap: 1rem; margin-top: 2rem; }
+.exclusives .card, .benches .card { grid-column: auto; }
+.exclusives .x-curling { grid-column: 1 / -1; }
+.x-curling p { max-width: 36rem; }
+.x-curling img { width: 100%; margin-top: 1.3rem; }
+.x-hockey, .x-saucer { display: grid; align-items: center; gap: 1.2rem; }
+.x-hockey { grid-template-columns: 1fr 6.6rem; }
+.x-saucer { grid-template-columns: 1fr 24rem; }
+.x-hockey img, .x-saucer img { width: 100%; }
+.x-saucer p + p { margin-top: .8rem; }
+.soon { display: inline-block; font-family: var(--round); font-weight: 700; font-size: .85rem; color: var(--gold); border: 1px solid rgba(255, 230, 153, .4); border-radius: 99px; padding: .1rem .7rem; margin-bottom: .8rem; }
+.benches { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.making img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; margin-bottom: 1.2rem; }
+.making img[src*="quilt"] { object-fit: cover; border-radius: 14px; }
+
 .closer { text-align: center; padding: 3rem 0 5rem; }
 .closer p { font-family: var(--round); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--ink); line-height: 1.3; margin: 0 0 1.5rem; }
 .closer p span { color: var(--muted); font-size: .7em; }
@@ -211,7 +230,13 @@ body .invite .secondary { background: transparent; color: var(--ink); border-col
   .card, .c-revolve, .c-lastline { grid-column: span 1; }
   .c-wall, .c-small { grid-column: 1 / -1; }
 }
+@media (max-width: 960px) {
+  .x-saucer { grid-template-columns: 1fr; }
+}
 @media (max-width: 520px) {
+  .exclusives, .benches { grid-template-columns: 1fr; }
+  .x-hockey { grid-template-columns: 1fr 5.4rem; }
+  .x-curling img { width: calc(100% + 1.3rem); max-width: none; margin-left: -1.3rem; aspect-ratio: 4.9 / 1; object-fit: cover; object-position: right; }
   .table { --u: 1.5vw; --u: clamp(5px, 1.9vw, 7px); }
   .moves, .shelf { grid-template-columns: 1fr; }
   .moves { gap: 1.9rem; }
