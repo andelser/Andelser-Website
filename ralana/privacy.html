@@ -25,7 +25,7 @@
 <main class="document wrap">
   <span class="kicker">Ralana / Legal</span>
   <h1>Privacy Policy</h1>
-  <p class="updated">Effective December 29, 2026</p>
+  <p class="updated">Effective December 30, 2026</p>
   <p>Ralana is provided by Andelser LLC ("Andelser," "we," "us," or "our") for shared experiences among friends and family. This policy explains how we handle information when you use the Ralana app, visit this website, take part in testing, or contact us. Ralana is offered in the United States to people aged 13 and older. Participants aged 13–17 need a parent or guardian's permission and supervision.</p>
 
   <h2>No account required</h2>
@@ -39,6 +39,11 @@
     <li><strong>Screen information:</strong> Screen dimensions, pixel ratio, and relevant display-cutout or alignment geometry are used to fit graphics across devices. The app processes this information locally and sends the geometry needed for shared layouts to the relay and room participants. On supported iPhones, model information may be read locally to estimate screen geometry.</li>
     <li><strong>Connection and operational information:</strong> Our infrastructure processes IP addresses and other network metadata to deliver connections. Relay operational logs contain timestamps, event types, room identifiers, and app-generated participant identifiers. We use these records to operate the service, investigate errors, maintain security, and prevent abuse. These logs are separate from temporary room state.</li>
   </ul>
+
+  <h2>Catchall leaderboard</h2>
+  <p>When two phones play the daily Catchall, our relay checks the result so that it can be added to a public leaderboard. For this the app sends a random game key that it created on your installation. It is not based on your hardware, and we store only a digest of it. We use it to tell whether both phones are on their first try of the day, to give the same two phones the same leaderboard name, and to keep out manipulated results.</p>
+  <p>A result appears on the leaderboard only if one of the two players chooses to add it. Everyone using Ralana can then see a name made up by us from a list of words, the score and the time. Your nickname is never shown there. Either player can take the result off again from the results screen. We can remove results that appear manipulated and keep the phones involved off the leaderboard.</p>
+  <p>The app does not take part in the leaderboard when the player is marked as under 13.</p>
 
   <h2>Device access and local information</h2>
   <ul>
@@ -80,7 +85,7 @@
   <p>Creature Duel uses Apple ARKit on iOS and Google Play Services for AR (ARCore) on Android for local world tracking. Google handles ARCore service data under its <a href="https://policies.google.com/privacy">Privacy Policy</a>. Google explains what the service collects at <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data">https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data</a>.</p>
   <h2>Website and service providers</h2>
   <p>Our relay is hosted by Fly.io. This website uses Google Firebase Hosting. Visiting the website, including opening a policy page inside the app, sends the hosting infrastructure information needed to serve the request, such as your IP address, requested page, and browser or device request metadata. Email service providers handle delivery and storage of support and testing correspondence. Apple and Google provide distribution and testing services. These providers process information needed for their roles under applicable service terms and privacy or data-protection commitments. See <a href="https://fly.io/legal/privacy-policy/">Fly.io's privacy notice</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
-  <p>We do not publish a room directory or offer open chat. Other participants can see the nickname and shared-session information needed for your room and may retain information they see. We may also disclose information where required by law or reasonably necessary to investigate abuse, protect safety or security, or establish or defend legal rights.</p>
+  <p>We do not publish a room directory or offer open chat. The only information Ralana shows to people outside your room is a Catchall result that you or the person you played with chose to add to the leaderboard. Other participants can see the nickname and shared-session information needed for your room and may retain information they see. We may also disclose information where required by law or reasonably necessary to investigate abuse, protect safety or security, or establish or defend legal rights.</p>
 
   <h2>Security</h2>
   <p>The app uses encrypted connections to our hosted relay (WSS/TLS), and this website uses HTTPS. The relay processes the session information it coordinates; these connections are not end-to-end encryption between participants. No service can guarantee absolute security. Keep invitation links private and contact us if you believe an invitation or session has been misused.</p>
@@ -91,6 +96,7 @@
     <li><strong>Operational logs:</strong> Fly.io currently documents seven days of retention for application logs. Leaving a room does not immediately delete these records. Reports or log excerpts supplied to support are handled under the support-record criteria below.</li>
     <li><strong>Crash reports:</strong> Firebase Crashlytics keeps crash and problem reports for 90 days.</li>
     <li><strong>Usage counts:</strong> The relay keeps its anonymous daily counts for about 13 months.</li>
+    <li><strong>Catchall leaderboard:</strong> The relay keeps the record of which phones played on a day for 4 days, and results that a player added to the leaderboard for up to 400 days. Taking a result off deletes it. A result we take down for manipulation is hidden and kept for the same period. You can ask us to delete a result sooner. A digest of a phone kept off the leaderboard is held for as long as that is necessary. Short-lived infrastructure backups can outlast these records.</li>
     <li><strong>Local information:</strong> Preferences and episode progress remain on your device until edited or removed through the app or operating system. The local diagnostics buffer lasts for the app process and has a limited number of entries.</li>
     <li><strong>Quilt pictures:</strong> Our relay does not keep pictures or patches. Patches remain on each phone until its owner removes them, clears app storage, or deletes the app. Device backups may keep copies.</li>
     <li><strong>Support and feedback:</strong> We retain correspondence and submitted material for as long as needed to respond, investigate the reported problem, and evaluate related fixes. Test-administration contact information is retained while needed to administer your participation and follow up on the test. We may retain relevant records longer when needed for security investigations, legal obligations, or resolving disputes, and delete records when those purposes no longer apply.</li>
